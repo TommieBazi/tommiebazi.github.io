@@ -1,4 +1,4 @@
-/* SVG pictures for screen and print: chart card, element bars, luck strip, compare radar. Needs TBZ (core.js). */
+/* SVG pictures for screen and print: chart card, element bars, luck strip, lifetime rhythm, compare radar. Needs TBZ (core.js). */
 (function (root) {
   var C = root.TBZ;
   var COL = ['#46eb82', '#ff5c28', '#d68e46', '#ffd660', '#3ca5ff'];
@@ -72,6 +72,28 @@
     });
     return o + '</svg>';
   }
+
+  /* lifetime rhythm: 10-year luck bands (score 0–10) + yearly line, left = young → right = old */
+  function life(d) {
+    var W = 720, H = 350, L = 46, Rr = 18, T = 48, B = 70, a0 = d.a0, a1 = d.a1, iw = W - L - Rr, ih = H - T - B;
+    var X = function (a) { return L + (a - a0) / (a1 - a0) * iw; }, Y = function (v) { return T + ih - v / 10 * ih; };
+    var tone = function (v) { return v >= 6.5 ? '#46eb82' : v >= 4 ? '#ffd660' : '#ff5c28'; };
+    var o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="จังหวะชีวิตตามวัยจรและปีจร"><rect width="' + W + '" height="' + H + '" rx="18" fill="#07080d"/>';
+    [[2.5, 'อ่อน'], [5, 'กลาง'], [7.5, 'ดี']].forEach(function (g) { o += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(g[0]) + '" y2="' + Y(g[0]) + '" stroke="#272b3d" stroke-dasharray="3 5"/><text x="' + (L - 8) + '" y="' + (Y(g[0]) + 4) + '" text-anchor="end" font-family=' + "'" + UI + "'" + ' font-size="12.5" fill="#9a9db0">' + g[1] + '</text>'; });
+    d.bands.forEach(function (b) {
+      var x1 = X(b.a), x2 = X(b.a + 10), c = tone(b.score), top = Math.min(Y(b.score), T + ih - 5);
+      o += '<rect x="' + (x1 + 1.5) + '" y="' + top + '" width="' + (x2 - x1 - 3) + '" height="' + (T + ih - top) + '" rx="5" fill="' + c + '" fill-opacity="' + (b.now ? .26 : .14) + '" stroke="' + (b.now ? '#ffd660' : c) + '" stroke-opacity="' + (b.now ? 1 : .35) + '" stroke-width="' + (b.now ? 1.6 : 1) + '"/>' +
+        '<text x="' + ((x1 + x2) / 2) + '" y="30" text-anchor="middle" font-family=' + "'" + KAN + "'" + ' font-weight="900" font-size="17"><tspan fill="' + COL[C.EL_S[C.STEMS.indexOf(b.gz[0])]] + '">' + b.gz[0] + '</tspan><tspan fill="' + COL[C.EL_B[C.BR.indexOf(b.gz[1])]] + '">' + b.gz[1] + '</tspan></text>' +
+        '<text x="' + x1 + '" y="' + (H - B + 32) + '" text-anchor="middle" font-family=' + "'" + UI + "'" + ' font-size="12.5" fill="#9a9db0">' + Math.floor(b.a) + '</text>';
+    });
+    var last = d.bands[d.bands.length - 1]; if (last) o += '<text x="' + X(last.a + 10) + '" y="' + (H - B + 32) + '" text-anchor="middle" font-family=' + "'" + UI + "'" + ' font-size="12.5" fill="#9a9db0">' + Math.floor(last.a + 10) + '</text>';
+    var pts = d.years.map(function (y) { return X(y.a + .5).toFixed(1) + ',' + Y(y.v).toFixed(1); });
+    if (pts.length) o += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#ecebe6" stroke-opacity=".85" stroke-width="1.6" stroke-linejoin="round"/>';
+    d.years.forEach(function (y) { if (y.mark) o += '<circle cx="' + X(y.a + .5) + '" cy="' + Y(y.v) + '" r="3.6" fill="' + tone(y.v) + '" stroke="#07080d" stroke-width="1.2"/><text x="' + X(y.a + .5) + '" y="' + (Y(y.v) + (y.mark > 0 ? -9 : 18)) + '" text-anchor="middle" font-family=' + "'" + UI + "'" + ' font-size="12" fill="#ecebe6">' + (y.Y + 543) + '</text>'; });
+    if (d.now != null && d.now > a0 && d.now < a1) o += '<line x1="' + X(d.now) + '" x2="' + X(d.now) + '" y1="' + (T - 4) + '" y2="' + (T + ih) + '" stroke="#ffd660" stroke-width="1.4"/><text x="' + X(d.now) + '" y="' + (T + ih + 50) + '" text-anchor="middle" font-family=' + "'" + UI + "'" + ' font-weight="600" font-size="12.5" fill="#ffd660">ตอนนี้</text>';
+    o += '<text x="' + (W - Rr) + '" y="' + (H - 10) + '" text-anchor="end" font-family=' + "'" + UI + "'" + ' font-size="11.5" fill="#9a9db0">อ่านซ้าย → ขวาตามอายุ · แท่ง = วัยจร 10 ปี · เส้น = รายปี</text>';
+    return o + '</svg>';
+  }
   /* compare radar: two charts' element share */
   function radar(SA, SB, nameA, nameB) {
     var W = 420, H = 380, cx = 210, cy = 196, R = 130, pt = function (i, r) { var a = (-90 + 72 * i) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
@@ -86,5 +108,5 @@
       '<rect x="16" y="34" width="14" height="4" fill="#3ca5ff"/><text x="36" y="40" font-family=' + "'" + UI + "'" + ' font-size="13" fill="#ecebe6">' + esc(nameB) + '</text>';
     return o + '</svg>';
   }
-  root.TBZV = { chart: chart, bars: bars, luck: luck, radar: radar };
+  root.TBZV = { chart: chart, bars: bars, luck: luck, life: life, radar: radar };
 })(this);

@@ -557,6 +557,32 @@ button.lk.sel { background: var(--ink-4); border-color: var(--soft); }
   var luckSel = null;
   function nowTh() { return Date.now() + 7 * 3600000; }
   function agesTxt(a) { var y = Math.floor(a), m = Math.floor((a - y) * 12 + 1e-9); return y + ' ปี' + (m ? ' ' + m + ' เดือน' : ''); }
+  /* lifetime rhythm: score each 10-year luck pillar and each year against this chart's favourable elements (draft scoring) */
+  function lifeData(R) {
+    var F = favState(R), N = F.N, fav = F.use, L = R.L, by = R.c.y - 543, bands = [], years = [];
+    L.list.slice(0, 9).forEach(function (x, i) {
+      var sc = D.scorePillar(x.gz, N, fav).score, a = Math.floor(x.ageFrom);
+      bands.push({ gz: x.gz, a: a, score: sc, now: false, i: i });
+      for (var Y = x.yearFrom; Y < x.yearFrom + 10; Y++) {
+        var yg = C.yearGz(Y), ex = [];
+        C.relPair(yg[1], x.gz[1]).forEach(function (q) { if (q.t === '沖') ex.push([-1, 'ชงวัยจร']); else if (q.t === '合') ex.push([0.5, 'ภาคีวัยจร']); });
+        var ys = D.scorePillar(yg, N, fav, ex).score;
+        years.push({ Y: Y, gz: yg, a: a + (Y - x.yearFrom), v: Math.round((sc + ys) / 2 * 2) / 2, band: i });
+      }
+    });
+    var now = ageNow(cur); bands.forEach(function (b) { b.now = now >= b.a && now < b.a + 10; });
+    var up = years.slice().sort(function (p, q) { return q.v - p.v || p.Y - q.Y; }), lo = years.slice().sort(function (p, q) { return p.v - q.v || p.Y - q.Y; });
+    var pick = function (arr, sign) { var got = []; arr.forEach(function (y) { if (got.length < 3 && got.every(function (g) { return Math.abs(g.Y - y.Y) >= 6; })) { got.push(y); y.mark = sign; } }); return got; };
+    var byY = function (p, q) { return p.Y - q.Y; }, hi = pick(up, 1).sort(byY), low = pick(lo, -1).sort(byY);
+    var bb = bands.slice().sort(function (p, q) { return q.score - p.score; });
+    return { bands: bands, years: years, a0: bands.length ? bands[0].a : 0, a1: bands.length ? bands[bands.length - 1].a + 10 : 10, now: now, hi: hi, low: low, best: bb[0], worst: bb[bb.length - 1], verdictTh: F.N.S.verdict.th };
+  }
+  function lifeText(d) {
+    var age = function (b) { return 'อายุ ' + Math.floor(b.a) + '–' + Math.floor(b.a + 10) + ' ปี'; };
+    return 'วัยจรที่หนุนมากที่สุดคือ <b class="kan">' + d.best.gz + '</b> (' + age(d.best) + ') · ช่วงที่ต้องประคองที่สุดคือ <b class="kan">' + d.worst.gz + '</b> (' + age(d.worst) + ')' +
+      (d.hi.length ? '<br>ปีเด่น: ' + d.hi.map(function (y) { return 'พ.ศ. ' + (y.Y + 543) + ' <span class="kan">' + y.gz + '</span>'; }).join(' · ') : '') +
+      (d.low.length ? '<br>ปีที่ควรระวัง: ' + d.low.map(function (y) { return 'พ.ศ. ' + (y.Y + 543) + ' <span class="kan">' + y.gz + '</span>'; }).join(' · ') : '');
+  }
   function tLuck(R) {
     if (!R.c.sex) return '<div class="card"><p>เลือกเพศ (ชาย / หญิง) แล้วกด “คำนวณใหม่” ระบบจึงจะคำนวณทิศทางวัยจรได้</p></div>';
     var L = R.L, P = R.P, dmI = C.STEMS.indexOf(P.d[0]), yang = C.STEMS.indexOf(P.y[0]) % 2 === 0, now = nowTh();
@@ -577,7 +603,8 @@ button.lk.sel { background: var(--ink-4); border-color: var(--soft); }
       return '<button type="button" class="lk' + (i === curI ? ' now' : '') + (i === luckSel ? ' sel' : '') + '" data-lk="' + i + '" style="--c1:var(--' + KEYS[e1] + ');--c2:var(--' + KEYS[e2] + ')" aria-pressed="' + (i === luckSel) + '">' + (i === curI ? '<em class="nowtag">ปัจจุบัน</em>' : '') + '<small>' + Math.floor(x.ageFrom) + '–' + Math.floor(x.ageTo) + ' ปี</small><span class="kan s">' + x.gz[0] + '</span><span class="kan b">' + x.gz[1] + '</span><div class="god">' + godTH(C.god(dmI, s)) + '</div><small>' + thDate(x.dateFrom.getTime()).replace(/^\d+ /, '') + '</small></button>';
     }).join('');
     var curTxt = curI >= 0 ? '<p class="nowline">วัยจรปัจจุบัน <b class="kan">' + L.list[curI].gz + '</b> · อายุ ' + agesTxt(L.list[curI].ageFrom) + ' ถึง ' + agesTxt(L.list[curI].ageTo) + ' (' + thDate(L.list[curI].dateFrom.getTime()) + ' – ' + thDate(L.list[curI].dateTo.getTime()) + ')</p>' : (now < L.startDate.getTime() ? '<p class="nowline">ยังไม่เข้าวัยจรแรก (เข้า ' + thDate(L.startDate.getTime(), true) + ')</p>' : '');
-    return head + '<div class="card">' + curTxt + '<p class="sub" style="margin:6px 0 10px">เรียงจากขวาไปซ้ายตามผัง กดที่วัยจรเพื่อดูรายละเอียด</p><div class="luck">' + cells + '</div></div>' + luckDetail(R, luckSel, curI);
+    var LD = lifeData(R), life = '<div class="card"><h3>จังหวะชีวิตตลอดวัยจร</h3><p class="sub" style="margin:4px 0 12px">ผลคำนวณเบื้องต้น จากธาตุให้คุณ-ให้โทษที่ใช้อยู่ (' + esc(LD.verdictTh) + ') · ผู้ดูควรทวนสอบกับเหตุการณ์จริงของลูกดวง</p>' + TBZV.life(LD) + '<p style="margin-top:12px">' + lifeText(LD) + '</p></div>';
+    return head + life + '<div class="card">' + curTxt + '<p class="sub" style="margin:6px 0 10px">เรียงจากขวาไปซ้ายตามผัง กดที่วัยจรเพื่อดูรายละเอียด</p><div class="luck">' + cells + '</div></div>' + luckDetail(R, luckSel, curI);
   }
   function luckDetail(R, i, curI) {
     var L = R.L, P = R.P, x = L.list[i], dmI = C.STEMS.indexOf(P.d[0]), s = C.STEMS.indexOf(x.gz[0]), b = C.BR.indexOf(x.gz[1]);
@@ -940,7 +967,9 @@ button.lk.sel { background: var(--ink-4); border-color: var(--soft); }
   function buildPrint() {
     var R = compute(cur), c = R.c, P = R.P, A = R.A, S = A.strength, Y = yearSel || solarYearNow(P.system), D = yearData(R, Y), rep = cur.report || {};
     var sup = (S.support / S.total * 100).toFixed(0), dmEl = ELTH[S.dm] + (C.STEMS.indexOf(P.d[0]) % 2 ? 'หยิน' : 'หยาง');
+    var LDp = R.L ? lifeData(R) : null;
     var luck = R.L ? '<section class="rp-sec"><h2><span class="kan">大運</span> วัยจร 10 ปี</h2><p>วัยจร' + (R.L.forward ? 'เดินหน้า' : 'ถอยหลัง') + ' · เข้าวัยจรแรกเมื่ออายุ ' + R.L.start.y + ' ปี ' + R.L.start.m + ' เดือน (' + thDate(R.L.startDate.getTime(), true) + ') · กรอบสีทองคือช่วงปัจจุบัน</p><div class="rp-img">' + TBZV.luck(R.L, A.dm, ageNow(cur)) + '</div>' +
+      '<div style="break-inside:avoid"><h3 style="margin:5mm 0 1.5mm;font-size:12.5pt">จังหวะชีวิตตลอดวัยจร</h3><div class="rp-img">' + TBZV.life(LDp) + '</div><p style="margin-top:2.5mm">' + lifeText(LDp) + '</p><p style="font-size:9.5pt;color:#6b6e80;margin-top:1mm">แท่งแต่ละช่วงคือภาพรวม 10 ปี ยิ่งสูงยิ่งเป็นช่วงที่ธาตุหนุนคุณ เส้นคือรายปี ใช้ดูจังหวะขึ้นลง ไม่ได้บอกว่าปีไหนจะเกิดเหตุการณ์อะไร</p></div>' +
       '<table class="rp-tab" style="margin-top:3mm"><thead><tr><th>วัยจร</th><th>อายุ</th><th>เริ่ม</th><th>ฐานะ</th></tr></thead><tbody>' + R.L.list.slice(0, 9).map(function (x) { return '<tr><td class="kan" style="font-size:12.5pt">' + x.gz + '</td><td>' + Math.floor(x.ageFrom) + '–' + Math.floor(x.ageTo) + ' ปี</td><td>' + thDate(x.dateFrom.getTime(), true) + '</td><td>' + godTH(C.god(A.dm, C.STEMS.indexOf(x.gz[0]))) + '</td></tr>'; }).join('') + '</tbody></table></section>' : '';
     var cal = '<section class="rp-sec"><h2><span class="kan">流年</span> ปฏิทินช่วงเวลาสำคัญ ปี ' + (Y + 543) + '</h2><p>ดวงปี <b class="kan">' + D.yg + '</b> เป็นปี “' + godTH(D.yGod) + '” สำหรับคุณ</p><table class="rp-tab"><thead><tr><th style="width:34%">ช่วงเวลา</th><th style="width:12%">เดือน</th><th style="width:16%">ฐานะ</th><th>หมายเหตุ</th></tr></thead><tbody>' + D.months.map(function (x, i) {
       var note = (cur.monthNotes || {})[(Y + 543) + '-' + i] || '', f = x.dayClash ? '<span class="flag">ระวัง · ปะทะตำแหน่งตัวเรา</span><br>' : x.dayHe ? '<span class="ok">เดือนรวมตำแหน่งตัวเรา</span><br>' : '';
