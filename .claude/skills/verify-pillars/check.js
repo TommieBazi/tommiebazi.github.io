@@ -93,30 +93,26 @@ var amatWindows = []; // [startMs, endMs) spans between 冬至 and the next 雨�
   });
 })();
 
-/* 5  AMAT month stem vs the amat year (五虎遁) — OPEN QUESTION, reported not failed.
-      Holds outside 冬至→雨水 (amat months 子 and 丑). Inside it, core.js pairs the NEW year with the month stem of the OLD year.
-      The property that must hold: the mismatch stays confined to those spans, and equals 五虎遁 of the old year. */
-var finding = { inside: 0, insideOldYearRule: 0, outsideBad: [] };
+/* 5  AMAT month stem (confirmed as อ.มาศ's rule by the owner): the month stem follows 五虎遁 from the year shown,
+      except in the two months after 冬至 (子 and 丑, 冬至→雨水), where it follows 五虎遁 from the PREVIOUS year.
+      Example: 癸卯 year after 冬至 2022 carries 壬子, not 甲子. */
 (function () {
   for (var y = 1901; y <= 2099; y++) {
     for (var mth = 1; mth <= 12; mth++) {
       var t = [y, mth, 15, 12, 0], r = safe('amat-stem', t, 'amat'); if (!r) continue;
       var ms = Date.UTC(y, mth - 1, 15, 12, 0) + 3600000, inside = amatWindows.some(function (w) { return ms >= w[0] && ms < w[1]; });
-      var rule = monthPillar(r.y[0], r.m[1]);
-      if (inside) { finding.inside++; var oldYear = C.gz(C.idx60(r.y) - 1); if (r.m === monthPillar(oldYear[0], r.m[1])) finding.insideOldYearRule++; }
-      else ok('amat-stem', r.m === rule, function () { return fmt(t) + ': amat year ' + r.y + ' month ' + r.m + ', 五虎遁 gives ' + rule; });
+      var yearForStem = inside ? C.gz(C.idx60(r.y) - 1) : r.y, rule = monthPillar(yearForStem[0], r.m[1]);
+      ok('amat-stem', r.m === rule, function () { return fmt(t) + ': amat year ' + r.y + ' month ' + r.m + ', ' + (inside ? '子/丑 rule (previous year ' + yearForStem + ')' : '五虎遁') + ' gives ' + rule; });
     }
   }
-  ok('amat-stem', finding.inside === 0 || finding.insideOldYearRule === finding.inside, function () { return 'inside 冬至→雨水, ' + (finding.inside - finding.insideOldYearRule) + ' of ' + finding.inside + ' months follow neither the new nor the old year'; });
 })();
 
-var names = { day: 'DAY pillar flips at midnight, matches lunar-javascript', hour: 'HOUR pillar follows 五鼠遁 (all 12 windows, both edges)', 'amat-term': 'AMAT month/year flip exactly at 中氣 / 冬至', 'std-term': 'STD month/year flip exactly at 節 / 立春, month follows 五虎遁', 'amat-stem': 'AMAT month stem follows 五虎遁 outside 冬至→雨水 (months 子, 丑)', valid: 'every pillar is a legal 60-cycle pair' };
+var names = { day: 'DAY pillar flips at midnight, matches lunar-javascript', hour: 'HOUR pillar follows 五鼠遁 (all 12 windows, both edges)', 'amat-term': 'AMAT month/year flip exactly at 中氣 / 冬至', 'std-term': 'STD month/year flip exactly at 節 / 立春, month follows 五虎遁', 'amat-stem': 'AMAT month stem follows 五虎遁 (months 子, 丑 use the previous year, อ.มาศ rule)', valid: 'every pillar is a legal 60-cycle pair' };
 var bad = 0;
 Object.keys(names).forEach(function (k) {
   var f = fails[k] || []; bad += f.length ? 1 : 0;
   console.log((f.length ? 'FAIL ' : 'pass ') + names[k] + '  [' + (checked[k] || 0) + ' checks]');
   f.slice(0, 5).forEach(function (m) { console.log('       ' + m); }); if (f.length > 5) console.log('       … and ' + (f.length - 5) + ' more');
 });
-console.log('\nOPEN QUESTION (not a failure): between 冬至 and 雨水 (the amat months 子 and 丑) the amat chart shows the new year with the old year\'s month stems — ' + finding.insideOldYearRule + ' of ' + finding.inside + ' sampled months, e.g. 癸卯 year with 壬子 month where 五虎遁 on 癸 gives 甲子. Intended by อ.มาศ\'s system, or a bug? Owner decides.');
 if (!Object.keys(checked).length) { console.error('check ran nothing'); process.exit(2); }
 console.log(bad ? '\nRESULT: FAIL' : '\nRESULT: PASS'); process.exit(bad ? 1 : 0);

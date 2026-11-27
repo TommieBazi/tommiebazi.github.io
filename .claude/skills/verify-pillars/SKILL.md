@@ -21,7 +21,7 @@ description: Use when a change touches the four-pillar calculation in app/core.j
 | 2 | Hour pillar follows 五鼠遁 in all 12 two-hour windows, at the first and last minute of each window | 60 consecutive days from 2024-01-01, so every day stem and branch |
 | 3 | `amat`: month changes exactly at each 中氣, the year changes exactly at 冬至, the month holds steady between terms | every term 1901–2099, one minute either side |
 | 4 | `std`: month changes exactly at each 節, the year exactly at 立春, and the month stem follows 五虎遁 from the year shown | every term 1901–2099, one minute either side |
-| 5 | `amat` month stem follows 五虎遁 from the year shown, outside the two months after 冬至 | the 15th of every month 1901–2099 |
+| 5 | `amat` month stem follows 五虎遁 from the year shown, except the two months after 冬至 (子 and 丑, 冬至→雨水), which use the previous year's stem. This is อ.มาศ's rule, confirmed by the owner: 癸卯 year after 冬至 2022 carries 壬子, not 甲子 | the 15th of every month 1901–2099 |
 | 6 | Every pillar produced is a legal 60-cycle pair (stem and branch have the same parity) | every pillar produced above |
 
 **Not covered:** true solar time (`solarCorr`, `eot`, the `lon` option), `lateZi` in `std`, `noTime` charts, `luck()` start ages, `months()`, `analyse()` and `strength()`, and the accuracy of the solar-term instants in `app/lunar.js`. Solar terms are taken from `lunar.js` as given. The check proves `core.js` uses them correctly, not that they are astronomically right. Years outside 1901–2099 are not checked.
@@ -42,17 +42,13 @@ Read a counterexample as a sentence: `2023-12-22 … month just after is 癸亥,
 2. If the table is right, the bug is in `core.js` or `lunar.js`. Do not edit the check to make it pass. Report the counterexample in plain words to the owner.
 3. If you changed `core.js` on purpose (for example, a new rule for the 子 hour), update the matching table in `check.js` in the same change and explain the new rule.
 
-## Open question the check reports but does not fail
-
-In `amat`, between 冬至 and 雨水 (the months 子 and 丑) the chart shows the **new** year with the month stem of the **old** year. Example: after 冬至 2022 the chart is 癸卯 year, 壬子 month, but 五虎遁 on 癸 gives 甲子. The check prints "398 of 398 sampled months" for this. It is confined to those two months in every year and always matches the old year's rule, so it is a consistent choice, not noise. Whether this is อ.มาศ's system as intended, or a bug, is the owner's decision. Property 5 fails if the pattern ever spreads outside those two months. If the owner rules it a bug, delete the open-question paragraph from `check.js`, extend property 5 to cover all months, and fix `core.js`.
-
 ## Prove the check still catches breaks
 
 ```bash
 node .claude/skills/verify-pillars/selftest.js
 ```
 
-About 5 minutes. It breaks a copy of `core.js` six ways (day offset, hour stem, hour window, year flip one hour late, 中氣 taken by whole day, std month shifted) and requires `check.js` to fail on each. Exit 2 with `STALE` means a mutant pattern no longer matches `core.js` after an edit: update the pattern. Run it after you change `check.js`. You never need to touch `app/core.js` to run it.
+About 6 minutes. It breaks a copy of `core.js` seven ways (day offset, hour stem, hour window, year flip one hour late, 中氣 taken by whole day, 子/丑 months on the new year's stem, std month shifted) and requires `check.js` to fail on each. Exit 2 with `STALE` means a mutant pattern no longer matches `core.js` after an edit: update the pattern. Run it after you change `check.js`. You never need to touch `app/core.js` to run it.
 
 ## Keeping it in step with the code
 

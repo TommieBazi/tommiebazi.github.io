@@ -11,6 +11,7 @@ var MUTANTS = [
   { name: 'hour window: 子 hour starts at 23:00', expect: 'HOUR', from: 'Math.floor(L[3] / 2) % 12', to: 'Math.floor((L[3] + 1) / 2) % 12' },
   { name: 'year flips one hour after 冬至', expect: 'AMAT month/year', from: 'bjMs >= dongZhi(bj[0])', to: 'bjMs > dongZhi(bj[0]) + 3600000' },
   { name: 'month: 中氣 taken by whole day, not instant', expect: 'AMAT month/year', from: 'S(bj).getLunar().getPrevQi(false), mb', to: 'S(bj).getLunar().getPrevQi(true), mb' },
+  { name: 'amat 子/丑 months use the new year stem', expect: 'AMAT month stem', from: 'r.monthStart = q.getName();', to: "r.monthStart = q.getName(); r.m = (function (y, b) { return STEMS[((STEMS.indexOf(y[0]) % 5) * 2 + 2 + ((BR.indexOf(b) + 10) % 12)) % 10] + b; })(r.y, r.m[1]);" },
   { name: 'std month taken from true-solar-time chart', expect: 'STD', from: 'var e8 = S(bj).getLunar().getEightChar(); r.y = e8.getYear(); r.m = e8.getMonth();', to: 'var e8 = S(add(bj, 600)).getLunar().getEightChar(); r.y = e8.getYear(); r.m = e8.getMonth();' }
 ];
 var stale = 0, missed = 0;
