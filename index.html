@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tommiebazi.github.io/">
 <meta property="og:title" content="Tommie BaZi · รับดูดวงจีนปาจื้อ สี่เสาหลักแห่งชะตา">
-<meta property="og:description" content="ดวงของคุณเขียนไว้แล้วในอักษรแปดตัว อ่านผังสี่เสาจากวันเวลาเกิด การงาน การเงิน คู่ครอง และดวงใหญ่สิบปี ทักไลน์ @237owut">
+<meta property="og:description" content="ดวงของคุณเขียนไว้แล้วในอักษรแปดตัว อ่านผังสี่เสาจากวันเวลาเกิด การงาน การเงิน คู่ครอง และดวงใหญ่สิบปี ทักไลน์ @237owutg">
 <meta property="og:image" content="https://tommiebazi.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -242,6 +242,11 @@ h1 em { font-style: normal; background: linear-gradient(95deg, var(--wood), var(
 @media (max-width: 860px) { .steps { grid-template-columns: minmax(0, 1fr); gap: 34px; } .rail { left: 27px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; } .rail i { transform: scaleY(var(--p, 0)); transform-origin: 50% 0; } .step { padding: 0 0 0 80px; min-height: 56px; } }
 
 /* articles */
+.paynote { margin-top: 22px; color: var(--dim); font-size: 15px; }
+.paynote a, footer a { color: var(--gold); }
+.topics { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; }
+.topics li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 14.5px var(--f-display); color: var(--text); }
+.topics .kan { color: var(--gold); font-size: 16px; }
 .arts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .art { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--ink-2); text-decoration: none; color: inherit; transition: transform .25s, border-color .25s, box-shadow .25s; }
 .arts { transition: opacity .26s ease, transform .26s ease; } .arts.swap { opacity: 0; transform: translateY(8px); }
@@ -371,6 +376,29 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .cbar i { display: block; height: 10px; border-radius: 6px; background: var(--ink-3); overflow: hidden; }
 .cbar i b { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 6px; }
 .cbar .zero { color: var(--dim); }
+.cform input[type=text] { width: 100%; min-width: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink-3); color: var(--text); font: inherit; font-size: 16px; }
+.cform input[type=text]:focus-visible { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgba(255,214,96,.18); }
+.cform .consent { align-items: flex-start; padding-bottom: 0; font-size: 14.5px; line-height: 1.6; }
+.cform .consent input { flex: none; margin-top: 2px; }
+.cform .consent a { color: var(--gold); }
+.kw { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.kw span { padding: 3px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--c); font: 500 13.5px var(--f-display); }
+.pc2 { display: grid; gap: 10px; margin-top: 12px; }
+.pc2 p { margin: 0; }
+.pc2 b { display: block; font-family: var(--f-display); font-size: 14px; color: var(--gold); margin-bottom: 2px; }
+.cmore { display: grid; gap: 16px; margin-top: 16px; }
+.zl { display: grid; gap: 14px; margin-top: 12px; }
+.zr { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: start; }
+.zr .zk { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--c); font: 900 26px var(--f-kanji); }
+.zr b { font-family: var(--f-display); font-size: 16px; }
+.zr i { display: block; font-style: normal; font-size: 13.5px; color: var(--dim); margin: 2px 0 4px; }
+.zr p { margin: 0; font-size: 15px; color: #c6c8d6; }
+.locks { display: grid; gap: 8px; margin-top: 12px; }
+.locks div { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(255,214,96,.45); background: rgba(255,214,96,.05); font-size: 15.5px; }
+.locks div::before { content: "🔒"; }
+.ccode { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-size: 15px; color: #c6c8d6; }
+.ccode b { font: 700 18px var(--f-mono, monospace); letter-spacing: .08em; color: var(--gold); padding: 6px 14px; border: 1px dashed var(--gold); border-radius: 10px; }
+.ccode small { flex-basis: 100%; color: var(--dim); font-size: 13.5px; }
 .cnote { margin-top: 14px; font-size: 14px; color: var(--dim); line-height: 1.7; }
 @media (max-width: 760px) {
   .crow.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -378,6 +406,31 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .crow.c2, .cgrid { grid-template-columns: minmax(0, 1fr); }
   .crow .chk { padding-bottom: 0; }
   .seg { display: flex; } .seg label { flex: 1; text-align: center; } .seg span { padding: 9px 6px; }
+}
+
+/* phone: tighter page (calc + prices early, shorter overall) */
+@media (max-width: 700px) {
+  section { padding-block: 52px; }
+  .orbit { display: none; }
+  .pk { margin-top: 30px; gap: 14px; }
+  .pack { padding: 22px 20px 20px; }
+  .pack ul { gap: 8px; margin-bottom: 18px; }
+  .pack li { font-size: 14.5px; }
+  .steps { margin-top: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 14px; }
+  .steps .rail { display: none; }
+  .step { padding-top: 0; padding-left: 0; }
+  .step .n { position: static; width: 36px; height: 36px; font-size: 16px; margin-bottom: 8px; }
+  .step h3 { font-size: 16.5px; margin-bottom: 4px; }
+  .step p { font-size: 14px; line-height: 1.6; }
+  .player.port { max-width: min(300px, 78vw); }
+  .wheel-grid { margin-top: 24px; gap: 18px; }
+  .wheel { max-width: 290px; }
+  .arts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); scrollbar-width: none; }
+  .arts::-webkit-scrollbar { display: none; }
+  .art { flex: 0 0 82%; scroll-snap-align: start; }
+  .art .cv { aspect-ratio: 21 / 9; font-size: 44px; }
+  .art p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .artdots { display: none; }
 }
 </style>
 </head>
@@ -391,15 +444,15 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     <a class="brand" href="#top" aria-label="Tommie BaZi"><span class="seal">八</span>Tommie BaZi</a>
     <ul>
       <li><a href="#calc">ผูกดวงฟรี</a></li>
+      <li><a href="#services">บริการและราคา</a></li>
+      <li><a href="#about">เกี่ยวกับ</a></li>
       <li><a href="#reel">วิดีโอแนะนำ</a></li>
       <li><a href="#articles">บทความ</a></li>
-      <li><a href="#services">บริการและราคา</a></li>
-      <li><a href="#process">ขั้นตอน</a></li>
       <li><a href="#faq">คำถามที่พบบ่อย</a></li>
     </ul>
-    <a class="btn" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener" data-mag>ขอดูดวงของฉัน</a>
+    <a class="btn" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener" data-mag>ขอดูดวงของฉัน</a>
   </div>
-  <nav class="mnav" aria-label="เมนู"><a href="#calc">ผูกดวงฟรี</a><a href="#reel">วิดีโอแนะนำ</a><a href="#articles">บทความ</a><a href="#services">บริการและราคา</a><a href="#process">ขั้นตอน</a><a href="#faq">คำถามที่พบบ่อย</a></nav>
+  <nav class="mnav" aria-label="เมนู"><a href="#calc">ผูกดวงฟรี</a><a href="#services">บริการและราคา</a><a href="#about">เกี่ยวกับ</a><a href="#reel">วิดีโอแนะนำ</a><a href="#articles">บทความ</a><a href="#faq">คำถามที่พบบ่อย</a></nav>
 </header>
 
 <main id="top">
@@ -414,7 +467,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         </h1>
         <p class="lede">วันเวลาเกิดของคุณแปลงเป็นผังสี่เสา — ปี เดือน วัน ยาม อ่านออกมาเป็นจังหวะชีวิต การงาน การเงิน และคนรอบตัว ตามตำราปาจื้อจีนโบราณ</p>
         <div class="cta-row">
-          <a class="btn" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener" data-mag>ขอดูดวงของฉัน</a>
+          <a class="btn" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener" data-mag>ขอดูดวงของฉัน</a>
           <a class="btn ghosty" href="#calc">ผูกดวงฟรี ▸</a>
         </div>
       </div>
@@ -441,29 +494,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
 
-  <section id="reel">
-    <div class="wrap">
-      <div class="reel-head rv">
-        <div><span class="mono">วิดีโอแนะนำ</span><h2 style="margin-top:10px">รู้จัก Tommie BaZi และห้าธาตุ</h2></div>
-        <p>ไม้ ไฟ ดิน ทอง น้ำ ทีละธาตุ ก่อนมารวมกันเป็นวงจรเดียว แตะที่ตัวอักษรด้านล่างเพื่อข้ามไปดูธาตุที่ต้องการ</p>
-      </div>
-      <div class="player rv" id="player">
-        <video id="rv" src="reel.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="วิดีโอแนะนำ Tommie BaZi"></video>
-                <div class="ctrl">
-          <button id="pp" type="button" aria-label="เล่นหรือหยุด">หยุด</button>
-          <div class="chapters" id="chap"></div>
-          <button id="snd" type="button" aria-pressed="false">เปิดเสียง</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="calc">
     <div class="wrap">
       <span class="mono rv">排盤 · ผูกดวงฟรี</span>
       <h2 class="rv" style="margin-top:12px">ใส่วันเวลาเกิด แล้วดูอักษรแปดตัวของคุณ</h2>
       <p class="rv" style="margin-top:14px;max-width:38em;color:#c6c8d6">ผูกดวงตามระบบ อ.มาศ เปลี่ยนปีและเปลี่ยนเดือนตามจุดสุริยะ (中氣) เวลาเปลี่ยนสารทตรงกับค่าทางดาราศาสตร์ และใช้เวลาสุริยะจริงของตำบลที่เกิด ผลนี้คือ “ผัง” ไม่ใช่ “คำอ่าน” ถ้าอยากรู้ว่าผังบอกอะไร ส่งให้ Tommie อ่านต่อได้ทางไลน์</p>
       <form class="cform rv" id="cform" novalidate>
+        <fieldset class="cset"><legend>เกี่ยวกับคุณ</legend>
+          <div class="crow c3">
+            <label><span>ชื่อเล่น</span><input type="text" id="cnick" maxlength="40" autocomplete="nickname" placeholder="เช่น แพร"></label>
+            <label><span>ชื่อใน LINE <small>(ไม่ใส่ก็ได้)</small></span><input type="text" id="clinen" maxlength="60" placeholder="ให้เราหาแชตเจอ"></label>
+            <label><span>รู้จักเราจาก</span><select id="csrc"><option value="">เลือกช่องทาง</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Instagram</option><option>LINE</option><option>Google</option><option>เพื่อนแนะนำ</option><option>มูทะลุดาว</option><option>อื่นๆ</option></select></label>
+          </div>
+        </fieldset>
         <fieldset class="cset"><legend>วันเกิด</legend>
           <div class="crow c3">
             <label><span>วัน</span><select id="cd"></select></label>
@@ -499,8 +542,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <label id="czil" hidden><span>ช่วง 23:00–24:00 น.</span><select id="czi"><option value="same">ยังนับเป็นวันเดิม</option><option value="next">นับเป็นวันถัดไป</option></select></label>
           </div>
         </details>
+        <label class="chk consent"><input type="checkbox" id="cok"> <span>ข้อมูลถูกต้อง และยินยอมให้ Tommie BaZi เก็บข้อมูลนี้ไว้วิเคราะห์ดวงและติดต่อกลับ <a href="privacy.html" target="_blank" rel="noopener">อ่านนโยบายความเป็นส่วนตัว</a></span></label>
         <p class="cerr" id="cerr" hidden></p>
-        <button class="btn" type="submit">ผูกดวง</button>
+        <button class="btn" type="submit">ผูกดวงฟรี</button>
       </form>
       <div id="cout" class="cout" hidden aria-live="polite">
         <p class="cmeta" id="cmeta"></p>
@@ -509,43 +553,12 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <div class="cbox" id="cdm"></div>
           <div class="cbox"><h3>ธาตุในอักษรแปดตัว</h3><div id="cbar" class="cbar"></div><p class="cnote">นับเฉพาะอักษรที่เห็นบนผัง ยังไม่รวมธาตุแฝงในราก (藏干) และฤดูเกิด ซึ่งมีผลต่อความแรงของธาตุจริง</p></div>
         </div>
+        <div id="cmore"></div>
         <div class="cta-row" style="margin-top:28px">
-          <a class="btn" id="cline" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">ส่งผังนี้ให้ Tommie อ่านทางไลน์</a>
+          <a class="btn" id="cline" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener">ส่งผังนี้ให้ Tommie อ่านทางไลน์</a>
           <button class="btn ghosty" type="button" id="ccopy">คัดลอกข้อมูลผัง</button>
         </div>
-        <p class="cnote" style="margin-top:14px">คำนวณในเบราว์เซอร์ของคุณเท่านั้น ไม่มีการส่งหรือเก็บข้อมูลเกิดไว้ที่ใด จนกว่าคุณจะกดส่งทางไลน์เอง</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="rhythm" id="rhythm">
-    <span class="ghost kan" aria-hidden="true" data-par=".12">八字</span>
-    <div class="wrap">
-      <span class="mono rv">ปาจื้อ คืออะไร</span>
-      <h2 class="rv" style="margin-top:12px;max-width:17em">ปาจื้อไม่ได้ทำนายอนาคต แต่บอกจังหวะ</h2>
-      <p class="rv" style="margin-top:20px;max-width:36em;color:#c6c8d6">ตำราจีนไม่ได้มองชะตาเป็นเส้นตายตัว แต่มองเป็นฤดูกาล มีช่วงที่ควรบุก มีช่วงที่ควรถอย การรู้ล่วงหน้าว่ากำลังอยู่ฤดูไหน คือสิ่งที่ทำให้ตัดสินใจได้แม่นขึ้น</p>
-      <div class="cards">
-        <article class="card wood rv" style="--rd:.0s"><span class="kan">財</span><h3>ทรัพย์และรายได้</h3><p>ทรัพย์ของคุณมาจากงานประจำ การค้า หรือคนรอบตัว และปีไหนที่ทรัพย์เข้าแรงที่สุด</p></article>
-        <article class="card fire rv" style="--rd:.08s"><span class="kan">官</span><h3>การงานและตำแหน่ง</h3><p>เหมาะกับงานสายไหน ควรเป็นลูกจ้างหรือเจ้าของ และช่วงไหนควรเปลี่ยนงานหรือรับตำแหน่ง</p></article>
-        <article class="card gold rv" style="--rd:.16s"><span class="kan">緣</span><h3>คู่ครองและคนรอบตัว</h3><p>ลักษณะคู่ที่เข้ากับดวง ปีที่เนื้อคู่เด่น และเหตุที่ความสัมพันธ์บางช่วงสะดุด</p></article>
-        <article class="card water rv" style="--rd:.24s"><span class="kan">運</span><h3>ดวงใหญ่สิบปี</h3><p>แผนที่ชีวิตทีละสิบปี ว่าช่วงไหนคือขาขึ้น ช่วงไหนควรเก็บตัวสะสมกำลัง</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="wheel">
-    <div class="wrap">
-      <span class="mono rv">五行 · ห้าธาตุ</span>
-      <h2 class="rv" style="margin-top:12px">ธาตุทั้งห้า เกื้อหนุนและข่มกัน</h2>
-      <div class="wheel-grid">
-        <svg class="wheel rv" id="wheelsvg" viewBox="0 0 400 400" role="group" aria-label="วงจรห้าธาตุ"></svg>
-        <div class="panel rv" id="panel" aria-live="polite">
-          <div class="modes" role="group" aria-label="เลือกวงจร">
-            <button type="button" id="mGen" aria-pressed="true">ส่งเสริม 相生</button>
-            <button type="button" id="mCtl" aria-pressed="false">ข่ม 相克</button>
-          </div>
-          <div id="pinfo"></div>
-        </div>
+        <p class="cnote" style="margin-top:14px">ข้อมูลที่กรอกส่งถึง Tommie BaZi เท่านั้น ใช้เพื่อวิเคราะห์ดวงและติดต่อกลับตามที่คุณยินยอม · <a href="privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a></p>
       </div>
     </div>
   </section>
@@ -556,26 +569,43 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <span class="mono rv">บริการและราคา</span>
       <h2 class="rv" style="margin-top:12px">เลือกความลึกที่คุณต้องการ</h2>
       <p class="rv" style="margin-top:14px;color:var(--dim)">ทุกแบบวิเคราะห์จากผังจริงของคุณ ไม่ใช่คำทำนายสำเร็จรูปตามปีนักษัตร</p>
+      <ul class="topics rv"><li><span class="kan">財</span>ทรัพย์และรายได้</li><li><span class="kan">官</span>การงานและตำแหน่ง</li><li><span class="kan">緣</span>คู่ครองและคนรอบตัว</li><li><span class="kan">運</span>ดวงใหญ่สิบปี</li></ul>
       <div class="pk">
         <article class="pack rv" style="--rd:0s">
           <span class="zh">命盤</span><h3>อ่านผังพื้นฐาน</h3>
           <div class="price"><b>1,500</b><span>บาท</span></div>
           <ul><li>ธาตุประจำตัวและธาตุที่ควรเสริม</li><li>นิสัยและจุดแข็งตามผัง</li><li>ภาพรวมการงานและการเงิน</li><li>สรุปเป็นไฟล์ PDF</li></ul>
-          <a class="btn ghosty" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">เลือกแบบนี้</a>
+          <a class="btn ghosty pkline" href="https://line.me/R/oaMessage/%40237owutg/?%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81%20%22%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%B1%E0%B8%87%E0%B8%9E%E0%B8%B7%E0%B9%89%E0%B8%99%E0%B8%90%E0%B8%B2%E0%B8%99%22%201%2C500%20%E0%B8%9A%E0%B8%B2%E0%B8%97%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A/%E0%B8%84%E0%B9%88%E0%B8%B0" data-pkg="อ่านผังพื้นฐาน" target="_blank" rel="noopener">เลือกแบบนี้</a>
         </article>
         <article class="pack hot rv" style="--rd:.08s">
           <span class="tag">ครบที่สุด</span>
           <span class="zh">大運</span><h3>อ่านเต็มพร้อมดวงใหญ่</h3>
           <div class="price"><b>3,500</b><span>บาท</span></div>
           <ul><li>ทุกอย่างในแบบพื้นฐาน</li><li>ดวงใหญ่สิบปี ตลอดชีวิต</li><li>ดวงปีปัจจุบันและปีถัดไป</li><li>คุยสด 60 นาที ถามได้ทุกเรื่อง</li><li>ตอบคำถามต่อทางแชต 7 วัน</li></ul>
-          <a class="btn" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">เลือกแบบนี้</a>
+          <a class="btn pkline" href="https://line.me/R/oaMessage/%40237owutg/?%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81%20%22%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%A7%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%22%203%2C500%20%E0%B8%9A%E0%B8%B2%E0%B8%97%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A/%E0%B8%84%E0%B9%88%E0%B8%B0" data-pkg="อ่านเต็มพร้อมดวงใหญ่" target="_blank" rel="noopener">เลือกแบบนี้</a>
         </article>
         <article class="pack rv" style="--rd:.16s">
           <span class="zh">擇事</span><h3>ปรึกษาเจาะประเด็น</h3>
           <div class="price"><b>1,900</b><span>บาท</span></div>
           <ul><li>เจาะหนึ่งเรื่องที่กำลังตัดสินใจ เช่น ย้ายงาน ลงทุน แต่งงาน</li><li>เทียบจังหวะและเลือกช่วงเวลา</li><li>คุยสด 45 นาที</li></ul>
-          <a class="btn ghosty" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">เลือกแบบนี้</a>
+          <a class="btn ghosty pkline" href="https://line.me/R/oaMessage/%40237owutg/?%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%81%E0%B8%9E%E0%B9%87%E0%B8%81%20%22%E0%B8%9B%E0%B8%A3%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%80%E0%B8%88%E0%B8%B2%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%99%22%201%2C900%20%E0%B8%9A%E0%B8%B2%E0%B8%97%20%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B8%9A/%E0%B8%84%E0%B9%88%E0%B8%B0" data-pkg="ปรึกษาเจาะประเด็น" target="_blank" rel="noopener">เลือกแบบนี้</a>
         </article>
+      </div>
+      <p class="paynote rv">โอนแล้ว? <a href="pay.html">แจ้งโอนและแนบสลิปที่นี่</a> · ราคานี้รวมทุกอย่างแล้ว ไม่มีค่าใช้จ่ายเพิ่ม</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div class="orbit rv" aria-hidden="true">
+        <div class="ring" id="ring"></div>
+        <div class="core">Tommie<br>BaZi</div>
+      </div>
+      <div>
+        <span class="mono rv">เกี่ยวกับ Tommie</span>
+        <h2 class="rv" style="margin-top:12px">อ่านผังให้ละเอียด อธิบายให้เห็นเหตุผล</h2>
+        <p class="rv">ศึกษาปาจื้อตามสายตำราจีนที่สืบทอดผ่านซินแส เน้นการอ่านผังตามหลักจริง ไม่ใช้การเดาหรือคำทำนายกว้างๆ ที่ใช้ได้กับทุกคน สิ่งที่ให้ความสำคัญที่สุดคือการอธิบายให้คุณเข้าใจ “ทำไม” — ทำไมช่วงนี้ถึงหนัก ทำไมงานสายนี้ถึงเหมาะ เพราะดวงที่อ่านแล้วเข้าใจ คือดวงที่เอาไปใช้ตัดสินใจได้จริง</p>
+        <p class="note rv">ผมไม่รับปากว่าจะทำนายถูกทุกเรื่อง แต่รับปากว่าจะอ่านผังของคุณอย่างตั้งใจ และบอกตามที่ผังบอก</p>
       </div>
     </div>
   </section>
@@ -594,17 +624,36 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     </div>
   </section>
 
-  <section id="about" class="about">
-    <div class="wrap about-grid">
-      <div class="orbit rv" aria-hidden="true">
-        <div class="ring" id="ring"></div>
-        <div class="core">Tommie<br>BaZi</div>
+  <section id="reel">
+    <div class="wrap">
+      <div class="reel-head rv">
+        <div><span class="mono">วิดีโอแนะนำ</span><h2 style="margin-top:10px">รู้จัก Tommie BaZi และห้าธาตุ</h2></div>
+        <p>ไม้ ไฟ ดิน ทอง น้ำ ทีละธาตุ ก่อนมารวมกันเป็นวงจรเดียว แตะที่ตัวอักษรด้านล่างเพื่อข้ามไปดูธาตุที่ต้องการ</p>
       </div>
-      <div>
-        <span class="mono rv">เกี่ยวกับ Tommie</span>
-        <h2 class="rv" style="margin-top:12px">อ่านผังให้ละเอียด อธิบายให้เห็นเหตุผล</h2>
-        <p class="rv">ศึกษาปาจื้อตามสายตำราจีนที่สืบทอดผ่านซินแส เน้นการอ่านผังตามหลักจริง ไม่ใช้การเดาหรือคำทำนายกว้างๆ ที่ใช้ได้กับทุกคน สิ่งที่ให้ความสำคัญที่สุดคือการอธิบายให้คุณเข้าใจ “ทำไม” — ทำไมช่วงนี้ถึงหนัก ทำไมงานสายนี้ถึงเหมาะ เพราะดวงที่อ่านแล้วเข้าใจ คือดวงที่เอาไปใช้ตัดสินใจได้จริง</p>
-        <p class="note rv">ผมไม่รับปากว่าจะทำนายถูกทุกเรื่อง แต่รับปากว่าจะอ่านผังของคุณอย่างตั้งใจ และบอกตามที่ผังบอก</p>
+      <div class="player rv" id="player">
+        <video id="rv" src="reel.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-label="วิดีโอแนะนำ Tommie BaZi"></video>
+                <div class="ctrl">
+          <button id="pp" type="button" aria-label="เล่นหรือหยุด">หยุด</button>
+          <div class="chapters" id="chap"></div>
+          <button id="snd" type="button" aria-pressed="false">เปิดเสียง</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wheel">
+    <div class="wrap">
+      <span class="mono rv">五行 · ห้าธาตุ</span>
+      <h2 class="rv" style="margin-top:12px">ธาตุทั้งห้า เกื้อหนุนและข่มกัน</h2>
+      <div class="wheel-grid">
+        <svg class="wheel rv" id="wheelsvg" viewBox="0 0 400 400" role="group" aria-label="วงจรห้าธาตุ"></svg>
+        <div class="panel rv" id="panel" aria-live="polite">
+          <div class="modes" role="group" aria-label="เลือกวงจร">
+            <button type="button" id="mGen" aria-pressed="true">ส่งเสริม 相生</button>
+            <button type="button" id="mCtl" aria-pressed="false">ข่ม 相克</button>
+          </div>
+          <div id="pinfo"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -629,7 +678,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <details><summary>ไม่รู้เวลาเกิดแน่นอน ดูได้ไหม</summary><div class="a">ดูได้ครับ แต่ความแม่นจะลดลงในบางส่วน โดยเฉพาะเรื่องคู่ครองและบั้นปลาย ถ้าจำได้แค่ช่วงเช้าหรือบ่าย เราจะใช้วิธีเทียบกับเหตุการณ์สำคัญในอดีตของคุณเพื่อจำกัดช่วงเวลาให้แคบลง</div></details>
         <details><summary>ถ้าดวงบอกว่าช่วงนี้ไม่ดี แก้ไขได้ไหม</summary><div class="a">ผังที่เกิดมาเปลี่ยนไม่ได้ แต่การเลือกจังหวะเปลี่ยนได้ ตำราจีนถือว่าคนกำหนดผลได้ส่วนหนึ่งเสมอ ผ่านการเลือกช่วงเวลา เลือกทิศทางงาน และเสริมธาตุที่ขาด</div></details>
         <details><summary>ดูให้คนอื่นได้ไหม เช่น ลูกหรือคู่</summary><div class="a">ได้ครับ และการดูคู่กันสองผังมักช่วยได้มาก เพราะเห็นว่าธาตุของสองคนหนุนหรือขัดกันตรงไหน ควรแจ้งเจ้าตัวก่อนเพื่อความสบายใจ</div></details>
-        <details><summary>ชำระเงินอย่างไร</summary><div class="a">โอนผ่านพร้อมเพย์หรือบัญชีธนาคาร ชำระหลังยืนยันนัดหมาย ทางเราจะเริ่มวิเคราะห์เมื่อได้รับข้อมูลเกิดครบถ้วน</div></details>
+        <details><summary>ชำระเงินอย่างไร</summary><div class="a">โอนผ่านพร้อมเพย์หรือบัญชีธนาคาร ชำระหลังยืนยันนัดหมาย โอนแล้ว<a href="pay.html">แจ้งโอนและแนบสลิปได้ที่นี่</a> ทางเราจะเริ่มวิเคราะห์เมื่อได้รับข้อมูลเกิดครบถ้วน</div></details>
       </div>
     </div>
   </section>
@@ -642,27 +691,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="linebox rv">
         <div class="lb-tap">
           <span class="lb-step">บนมือถือ</span>
-          <a class="btn-line" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener" data-mag><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 14.1 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.6H6.4c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.4c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.6 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4c.3 0 .5.2.5.5s-.2.5-.5.5h-1.9c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5h1.9c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4z"/></svg>เพิ่มเพื่อนใน LINE</a>
+          <a class="btn-line" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener" data-mag><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 14.1 22 12.6 22 11c0-4.4-4.5-8-10-8zM8.3 13.6H6.4c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.4c.3 0 .5.2.5.5s-.2.5-.5.5zm2.1-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.6 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4c.3 0 .5.2.5.5s-.2.5-.5.5h-1.9c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5h1.9c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4z"/></svg>เพิ่มเพื่อนใน LINE</a>
           <p>กดแล้วแอป LINE จะเปิดหน้าเพิ่มเพื่อนให้ทันที ถ้าเป็นเพื่อนกันอยู่แล้ว จะเข้าห้องแชตเลย</p>
         </div>
         <div class="lb-qr">
           <span class="lb-step">บนคอมพิวเตอร์</span>
-          <img src="line-qr.svg?v=237" width="168" height="168" alt="QR Code เพิ่มเพื่อน LINE @237owut">
+          <img src="line-qr.svg?v=237g" width="168" height="168" alt="QR Code เพิ่มเพื่อน LINE @237owutg">
           <p>เปิดกล้องมือถือหรือแอป LINE แล้วสแกน</p>
         </div>
         <div class="lb-id">
           <span class="lb-step">หรือค้นหาเอง</span>
-          <div class="lineid"><span id="lid">@237owut</span><button type="button" id="cp">คัดลอก</button></div>
-          <p>LINE → เพิ่มเพื่อน → ค้นหา → ไอดี แล้วพิมพ์ @237owut (มี @ ข้างหน้า)</p>
+          <div class="lineid"><span id="lid">@237owutg</span><button type="button" id="cp">คัดลอก</button></div>
+          <p>LINE → เพิ่มเพื่อน → ค้นหา → ไอดี แล้วพิมพ์ @237owutg (มี @ ข้างหน้า)</p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<a class="fab-line" id="fabLine" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อน LINE @237owut"><span class="fq"><img src="line-qr.svg?v=237" alt="">สแกนเพื่อเพิ่มเพื่อน<br>LINE @237owut</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 14.1 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg>ทัก LINE</a>
-<div class="mcta" id="mcta"><a class="btn" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">ทักไลน์ขอดูดวง · @237owut</a></div>
-<footer><div class="wrap"><span>Tommie BaZi · รับดูดวงจีนปาจื้อ สี่เสาหลักแห่งชะตา 八字 命理</span><span class="mono">五行 · 木 火 土 金 水</span></div></footer>
+<a class="fab-line" id="fabLine" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อน LINE @237owutg"><span class="fq"><img src="line-qr.svg?v=237g" alt="">สแกนเพื่อเพิ่มเพื่อน<br>LINE @237owutg</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 14.1 22 12.6 22 11c0-4.4-4.5-8-10-8z"/></svg>ทัก LINE</a>
+<div class="mcta" id="mcta"><a class="btn" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener">ทักไลน์ขอดูดวง · @237owutg</a></div>
+<footer><div class="wrap"><span>Tommie BaZi · รับดูดวงจีนปาจื้อ สี่เสาหลักแห่งชะตา 八字 命理 · <a href="pay.html">แจ้งโอน</a> · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></span><span class="mono">五行 · 木 火 土 金 水</span></div></footer>
 
 <script>
 (function () {
@@ -862,6 +911,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       box.addEventListener('pointerenter', function () { paused = true; }); box.addEventListener('pointerleave', function () { paused = false; });
       box.addEventListener('focusin', function () { paused = true; }); box.addEventListener('focusout', function () { paused = false; });
       if (dots) dots.addEventListener('click', function (e) { var b = e.target.closest('[data-pg]'); if (!b) return; show(+b.getAttribute('data-pg')); start(); });
+      if (matchMedia('(max-width: 700px)').matches) { pg = 0; box.innerHTML = list.slice().sort(function (p, q) { return p.date < q.date ? 1 : -1; }).slice(0, 6).map(card).join(''); return; } // phone: swipe row, newest first
       show(0); start();
     }).catch(function () { box.innerHTML = '<p style="color:var(--dim)">บทความแรกกำลังจะมาเร็วๆ นี้</p>'; });
   })();
@@ -895,11 +945,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && !m.hidden) close(); });
   })();
 
+  /* package buttons: add customer code to the LINE message */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a.pkline'); if (!a) return;
+    var c = ''; try { c = localStorage.getItem('tbCode') || ''; } catch (x) {}
+    var msg = 'สนใจแพ็ก "' + a.getAttribute('data-pkg') + '" ครับ/ค่ะ' + (c ? '\nรหัสลูกค้า: ' + c : '');
+    a.href = 'https://line.me/R/oaMessage/%40237owutg/?' + encodeURIComponent(msg);
+  }, true);
   /* copy LINE id */
   $('#cp').addEventListener('click', function () {
     var b = this, done = function () { b.textContent = 'คัดลอกแล้ว'; setTimeout(function () { b.textContent = 'คัดลอก'; }, 1600); };
     var fb = function () { var r = document.createRange(); r.selectNodeContents($('#lid')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); };
-    try { navigator.clipboard.writeText('@237owut').then(done, fb); } catch (e) { fb(); }
+    try { navigator.clipboard.writeText('@237owutg').then(done, fb); } catch (e) { fb(); }
   });
 })();
 </script>
@@ -975,6 +1032,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var form = $('#cform'); if (!form) return;
+  /* ===== ตั้งค่า: ที่อยู่ Apps Script (Deploy > Web app) สำหรับเก็บรายชื่อเข้าชีต "ลูกดวง" · เว้นว่าง = ยังไม่ส่ง ===== */
+  var SCRIPT_URL = '';
+  var TESTMODE = false; try { if (/[?&]test=1/.test(location.search)) sessionStorage.setItem('tbTest', '1'); if (/[?&]test=0/.test(location.search)) sessionStorage.removeItem('tbTest'); TESTMODE = sessionStorage.getItem('tbTest') === '1'; } catch (e) {}
   var KEYS = ['wood', 'fire', 'earth', 'gold', 'water'], ELTH = ['ไม้', 'ไฟ', 'ดิน', 'ทอง', 'น้ำ'], ELK = '木火土金水';
   var STEMS = '甲乙丙丁戊己庚辛壬癸', BR = '子丑寅卯辰巳午未申酉戌亥';
   var BRTH = ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'];
@@ -992,6 +1052,65 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     'ฝนและน้ำค้าง ช่างสังเกต ลึกซึ้ง เงียบแต่ซึมลึก หล่อเลี้ยงสิ่งรอบตัวอย่างอ่อนโยน'];
   var MONTH = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   var QITH = { '冬至': 'เหมายัน 冬至', '大寒': '大寒', '雨水': '雨水', '春分': 'วิษุวัตฤดูใบไม้ผลิ 春分', '谷雨': '谷雨', '小满': '小满', '夏至': 'ครีษมายัน 夏至', '大暑': '大暑', '处暑': '处暑', '秋分': 'ศารทวิษุวัต 秋分', '霜降': '霜降', '小雪': '小雪' };
+  /* นิสัยตามธาตุประจำตัวและนักษัตร (ข้อมูลชุดเดียวกับมูทะลุดาว) */
+  var DMX = [
+    { th: 'ไม้หยาง', img: 'ต้นไม้ใหญ่ ยืนต้นตรง', kw: ['แข็งตรง', 'พึ่งพาได้', 'ช่วยผู้อ่อนแอ'],
+      good: 'คุณคือคนที่คนรอบตัวนึกถึงเป็นคนแรกเวลามีเรื่องลำบากใจ เพราะพึ่งพาได้และชอบช่วยแนะนำ ตรงไปตรงมา รักศักดิ์ศรี ถ้าเชื่อว่าอะไรถูกจะยืนหยัดเหมือนต้นไม้ใหญ่ และชอบพัฒนาตัวเองอยู่เสมอ',
+      care: 'เชื่อในวิธีของตัวเองสูง ใครมาบอกให้ทำแบบอื่นจะไม่ค่อยยอม โกรธแบบนิ่งๆ หน้าไม่ค่อยบอกอารมณ์ คนรอบตัวเลยเดาใจยาก' },
+    { th: 'ไม้หยิน', img: 'ไม้เลื้อย ไม้ดอก', kw: ['ยืดหยุ่น', 'ปรับตัวเก่ง', 'พูดเก่ง'],
+      good: 'พูดเก่ง เลือกคำเป็น คุยกับใครก็มีเสน่ห์ ปรับตัวเข้ากับคนได้ทุกแบบ รู้จักคบคนจนมีเครือข่ายกว้าง มีหัวศิลปะ ดูอ่อนนอก แต่ข้างในไม่ยอมแพ้ง่ายๆ',
+      care: 'น้อยใจง่าย เก็บเรื่องเล็กๆ มาคิด อารมณ์มาเป็นช่วงๆ ช่วงมีไฟจะทำเต็มที่ ช่วงหมดไฟก็พักยาว' },
+    { th: 'ไฟหยาง', img: 'ดวงอาทิตย์', kw: ['สว่างไสว', 'กล้าแสดงออก', 'เปิดเผย'],
+      good: 'เปิดเผย ชัดเจน พูดตรงประเด็น อยู่ตรงไหนก็โดดเด่นเหมือนดวงอาทิตย์ คิดบวก ไม่จมกับอดีตนาน ให้ความสำคัญกับศักดิ์ศรี และไม่ยอมแพ้ง่ายๆ',
+      care: 'ใจร้อน โกรธไวหายไว พูดเร็วกว่าคิด และไม่ชอบเสียหน้าต่อหน้าคนอื่น' },
+    { th: 'ไฟหยิน', img: 'ไฟตะเกียง แสงเทียน', kw: ['อบอุ่น', 'หล่อหลอม', 'จุดประกาย'],
+      good: 'อบอุ่น มีน้ำใจ ดูแลคนอื่นก่อนตัวเองเสมอ ละเอียด เห็นสิ่งที่คนอื่นมองข้าม เป็นคนจุดประกายให้คนรอบตัวมีกำลังใจ',
+      care: 'ตอนเริ่มอะไรใหม่ไฟแรงมาก แต่มอดเร็ว เปลี่ยนใจง่าย บางครั้งตัดสินใจหุนหันพลันแล่น และลึกๆ ขี้ระแวงอยู่บ้าง' },
+    { th: 'ดินหยาง', img: 'หิน ภูเขา', kw: ['ยึดมั่น', 'หนักแน่น', 'แข็งนอกอ่อนใน'],
+      good: 'หนักแน่น มีสัจจะ พูดคำไหนคำนั้น ภายนอกดูแข็งแกร่ง แต่ข้างในอ่อนโยน เป็นคนที่คนรอบตัวไว้ใจและพึ่งพาได้ ช่วยคนอื่นแม้ตัวเองจะลำบาก',
+      care: 'ตัดสินใจแล้วเปลี่ยนใจยาก ทำอะไรค่อยเป็นค่อยไป บางเรื่องขอผัดวันประกันพรุ่งไว้ก่อน และไม่ค่อยฟังใครจนกว่าจะเจอเอง' },
+    { th: 'ดินหยิน', img: 'ดินร่วน', kw: ['ยืดหยุ่น', 'ยึดเกาะ', 'รองรับ'],
+      good: 'ละเอียด จำแม่น ช่างคิด มีสัญชาตญาณดี ใจเย็น อดทน เข้าใจความผิดพลาดของคนอื่น เป็นที่พึ่งของคนในบ้าน ชอบหนุนคนอื่นอยู่เบื้องหลังมากกว่าออกหน้า',
+      care: 'ตัดสินใจช้า คิดเยอะ ขี้สงสัย ชอบให้ทุกอย่างอยู่ในการควบคุม แต่ก็เบื่อของเดิมง่าย' },
+    { th: 'ทองหยาง', img: 'ขวาน มีด โลหะแข็ง', kw: ['ชัดเจน', 'เร็วแรง', 'มุ่งมั่น'],
+      good: 'เด็ดขาด ชัดเจน มีจิตใจนักสู้ ยิ่งยากยิ่งอยากเอาชนะ ซื่อตรง รักความยุติธรรม เห็นอะไรไม่ถูกต้องจะพูด ไม่กลัวคนมีอำนาจ',
+      care: 'ใจร้อน อยากได้อะไรต้องได้ ไม่ชอบเสียเปรียบ พูดตรงจนบางทีแรง และยอมรับผิดยาก' },
+    { th: 'ทองหยิน', img: 'เครื่องประดับทอง เครื่องประดับโลหะ', kw: ['รักสวย', 'เฉียบคม', 'มีเสน่ห์'],
+      good: 'มารยาทดี รักสวยรักงาม มีรสนิยม ทำอะไรประณีต มีเสน่ห์ ไหวพริบดี เวลาตัดสินใจจะเด็ดขาด ภายนอกดูแข็งแต่ข้างในอ่อนโยน',
+      care: 'ให้ความสำคัญกับภาพลักษณ์ ชอบคำชม ใจเร็วด่วนได้ และคำพูดคม บางครั้งพูดแล้วบาดใจคนฟังโดยไม่ตั้งใจ' },
+    { th: 'น้ำหยาง', img: 'ทะเล', kw: ['พลิกแพลง', 'ใจกว้าง', 'ศูนย์รวมเพื่อน'],
+      good: 'ฉลาด หัวไว ปรับตัวเก่ง มองภาพใหญ่ ซึมซับข้อมูลเร็ว อยากรู้อยากเห็น เข้ากับคนง่าย เป็นศูนย์รวมเพื่อน รักอิสระ ชอบการเปลี่ยนแปลง ไม่ชอบอยู่กับที่นานๆ',
+      care: 'โกรธง่ายหายเร็ว ใจว้าวุ่นง่าย คล้อยตามกระแสได้ง่าย เพื่อนเยอะแต่สนิทจริงไม่กี่คน' },
+    { th: 'น้ำหยิน', img: 'ไอน้ำ เมฆหมอก น้ำฝน', kw: ['ลึกซึ้ง', 'ลึกลับ', 'โรแมนติก'],
+      good: 'ลึกซึ้ง ช่างสังเกต มีญาณสังหรณ์แม่น จินตนาการสูง ชอบเรื่องลึกลับและเรื่องที่ต้องใช้ความคิด ใส่ใจความรู้สึกคนอื่น และให้กำลังใจคนเก่ง',
+      care: 'คิดมาก กังวลง่าย ใจน้อย เก็บความรู้สึกไว้คนเดียว จนคนใกล้ตัวก็อ่านใจไม่ออก' }
+  ];
+  var ZOD = [
+    ['🐭', 'ชวด', 'หนู', 'ปรับตัวเก่ง คล่องแคล่ว ว่องไว หัวไวหลักแหลม ทั้งทำงานและหาเงินเก่ง มีน้ำใจ เข้ากับคนได้ดี อยู่กับคนหมู่มากได้สบาย และมักมีเรื่องบางเรื่องที่เก็บไว้กับตัวเงียบๆ'],
+    ['🐂', 'ฉลู', 'วัว', 'อดทน เข้มแข็ง ขยัน เก็บเงินเก่ง ประหยัด พูดคำไหนคำนั้น มีวินัยในตัวเอง พูดน้อยแต่พูดตรง ถ้าตัดสินใจแล้วจะดื้อเงียบๆ ไม่ค่อยเปลี่ยน แต่ทำงานเป็นทีมได้ดี'],
+    ['🐯', 'ขาล', 'เสือ', 'เข้มแข็ง กล้าหาญ เชื่อมั่นในตัวเอง ใจกว้าง มีความเป็นผู้นำ เป็นนักสู้ ชอบความตื่นเต้นและการผจญภัย อยู่นิ่งๆ ไม่ค่อยได้ ดูแกร่งแต่ความรู้สึกไว และขี้น้อยใจกว่าที่คนอื่นคิด'],
+    ['🐰', 'เถาะ', 'กระต่าย', 'อ่อนโยน มีเมตตา ชีวิตมีสไตล์ รักศิลปะ มีเสน่ห์ อ่อนไหวเรื่องความรัก ระมัดระวังตัว ขี้ระแวงสงสัยอยู่บ้าง แต่เก่งสร้างความสัมพันธ์ คนรอบตัวชอบเข้าหา'],
+    ['🐲', 'มะโรง', 'มังกร', 'กระตือรือร้น ฉลาด มีไหวพริบ เปี่ยมแรงบันดาลใจ ชอบลองสิ่งใหม่ๆ หาเงินเก่ง ห่วงใยคนใกล้ชิดแบบเงียบๆ พูดน้อย แต่พูดทีไรตรงและมีน้ำหนัก คนฟังมักจำได้นาน'],
+    ['🐍', 'มะเส็ง', 'งู', 'ยืดหยุ่น แก้ปัญหาเก่ง ฉลาด สร้างสรรค์ เก่งกระชับความสัมพันธ์ ภายนอกดูสงบนิ่ง แต่ข้างในตื่นตัวรับสถานการณ์ตลอด ขี้สงสัย ชอบสืบหาความจริง และมีสัมผัสพิเศษเวลาต้องตัดสินใจ'],
+    ['🐴', 'มะเมีย', 'ม้า', 'คึกคัก มุ่งมั่น สง่างาม ทำงานรวดเร็ว หาเงินเก่ง รักอิสระ ไม่ชอบพึ่งพาใคร อยู่นิ่งไม่ได้ ร้อนแรง ชอบงานที่จบไว และไปได้ดีกับงานที่หมุนเร็ว เจอคนเยอะๆ'],
+    ['🐐', 'มะแม', 'แพะ', 'มนุษยสัมพันธ์ดี รักความสามัคคี รักสงบ ชอบสะสมความรู้ รักธรรมชาติและศิลปะ ชอบให้ทุกอย่างสมบูรณ์แบบ ดูใจดีแต่ขี้หงุดหงิดอยู่บ้าง และเป็นคนที่เดาใจยาก'],
+    ['🐵', 'วอก', 'ลิง', 'คล่องแคล่ว ว่องไว ฉลาด มีไหวพริบ พลิกแพลงเก่ง มีทักษะรอบตัว ชอบสังคมและความบันเทิง ไม่ชอบกฎระเบียบ มีหัวการค้า และไปได้ดีกับงานติดต่อไกลหรือเดินทาง'],
+    ['🐔', 'ระกา', 'ไก่', 'มั่นคง สม่ำเสมอ รักสวยรักงาม เก่งการเจรจา เข้าสังคมเก่ง มีกลยุทธ์ในการต่อสู้ หาเงินเก่ง เป็นนักวางระบบ และบริหารทรัพย์สินได้ดี'],
+    ['🐶', 'จอ', 'หมา', 'ซื่อสัตย์ เสียสละให้คนที่รัก ร่าเริง ตื่นตัว ไวต่อเหตุการณ์ ทำงานหนัก เด็ดเดี่ยวไม่ท้อถอย อยากรู้อยากเห็น ช่างตื๊อ ตั้งใจอะไรแล้วกัดไม่ปล่อย และบางครั้งก็ดื้อจนแข็งข้อ'],
+    ['🐷', 'กุน', 'หมู', 'สบายๆ ยืดหยุ่น ปรับตัวเก่ง โอนอ่อนผ่อนตาม มนุษยสัมพันธ์ดี ประสานงานเก่ง อดทนอดกลั้นสูง รอบรู้ ความจำดี คิดลึกซึ้ง สนุกสนาน ชอบกิน แต่ถ้าจำเป็นต้องสู้ จะลุยถึงที่สุด']
+  ];
+  var PILLINE = { 'ปี': 'ปีเกิดบอกภาพที่คนอื่นเห็นในตัวคุณ เจอกันครั้งแรกเขาจะรู้สึกถึงมุมนี้ก่อน', 'เดือน': 'เดือนเกิดบอกตัวคุณตอนทำงาน และวิธีทำงานของคุณ', 'วัน': 'วันเกิดบอกตัวตนข้างในของคุณ คนใกล้ชิดจะเห็นมุมนี้ชัดที่สุด', 'ยาม': 'ยามเกิดบอกมุมที่จะชัดขึ้นเรื่อยๆ เมื่ออายุมากขึ้น' };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function custCode() {
+    var c = ''; try { c = localStorage.getItem('tbCode') || ''; } catch (e) {}
+    if (!/^TB-[A-Z][A-Z0-9]{3}$/.test(c)) { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; c = 'TB-'; c += A[Math.floor(Math.random() * 23)]; for (var i = 0; i < 3; i++) c += A[Math.floor(Math.random() * A.length)]; try { localStorage.setItem('tbCode', c); } catch (e) {} }
+    return c;
+  }
+  try { var mem = JSON.parse(localStorage.getItem('tbMe') || '{}'); if (mem.nick) $('#cnick').value = mem.nick; if (mem.line) $('#clinen').value = mem.line; if (mem.src) $('#csrc').value = mem.src; } catch (e) {}
+  function sendLead(v) {
+    if (!SCRIPT_URL || TESTMODE) return;
+    try { fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(v) }).catch(function () {}); } catch (e) {}
+  }
   function opts(sel, items, val) { sel.innerHTML = items.map(function (x) { return '<option value="' + x[0] + '"' + (String(x[0]) === String(val) ? ' selected' : '') + '>' + x[1] + '</option>'; }).join(''); }
   function rng(a, b) { var o = []; for (var i = a; i <= b; i++) o.push(i); return o; }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -1043,6 +1162,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   var last = '';
   form.addEventListener('submit', function (ev) {
     ev.preventDefault(); err('');
+    var nick = $('#cnick').value.trim(), lineN = $('#clinen').value.trim(), src = $('#csrc').value;
+    if (!nick) { err('กรอกชื่อเล่นก่อนนะครับ'); $('#cnick').focus(); return; }
+    if (!$('#cok').checked) { err('ติ๊กยินยอมการเก็บข้อมูลก่อนนะครับ'); return; }
     if (typeof Solar === 'undefined' || typeof TBZ === 'undefined') { err('ระบบคำนวณยังโหลดไม่เสร็จ ลองกดอีกครั้ง'); return; }
     var be = +$('#cy').value, y = be - 543, m = +$('#cm').value, d = +$('#cd').value;
     var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -1069,10 +1191,19 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     $('#cdm').innerHTML = '<h3>ธาตุประจำตัว (日主)</h3><div class="cdm-k" style="--c:var(--' + KEYS[EL_S[ds]] + ')"><span class="kan">' + R.d[0] + '</span><b>' + ELTH[EL_S[ds]] + (ds % 2 ? 'หยิน' : 'หยาง') + '</b></div><p>' + DM[ds] + '</p>' +
       (miss.length ? '<p class="cnote">ผังนี้ไม่มีธาตุ' + miss.join(' ธาตุ') + 'ปรากฏบนอักษรที่เห็น ส่วนจะต้องเสริมหรือไม่ ขึ้นกับความแรงของธาตุประจำตัว ซึ่งต้องอ่านทั้งผัง</p>' : '') +
       '<p class="cnote">ภาพลักษณ์ตามตำรา ยังไม่ใช่คำอ่านดวง</p>' + (noTime ? '<p class="cnote">ไม่ทราบเวลาเกิด จึงยังไม่มีเสายาม ถ้าเกิดในวันเปลี่ยนเดือน เสาเดือนอาจคลาดได้</p>' : '');
-    last = 'สวัสดีครับ/ค่ะ อยากให้ Tommie อ่านผังนี้\nวันเกิด: ' + d + ' ' + MONTH[m - 1] + ' ' + be + (noTime ? ' (ไม่ทราบเวลา)' : ' เวลา ' + pad(h) + ':' + pad(mi) + ' น.') +
+    var DX = DMX[ds], dmc = 'var(--' + KEYS[EL_S[ds]] + ')';
+    $('#cdm p').insertAdjacentHTML('afterend', '<div class="kw" style="--c:' + dmc + '">' + DX.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div><div class="pc2"><p><b>จุดเด่น</b>' + DX.good + '</p><p><b>ข้อที่ควรรู้ทัน</b>' + DX.care + '</p></div>');
+    var code = custCode(), PN = [['ปี', R.y], ['เดือน', R.m], ['วัน', R.d], ['ยาม', R.h]];
+    var zl = PN.filter(function (x) { return x[1]; }).map(function (x) { var b = BR.indexOf(x[1][1]), z = ZOD[b]; return '<div class="zr" style="--c:var(--' + KEYS[EL_B[b]] + ')"><span class="zk">' + x[1][1] + '</span><div><b>เกิด' + x[0] + z[1] + ' (' + z[2] + ')</b><i>' + PILLINE[x[0]] + '</i><p>' + z[3] + '</p></div></div>'; }).join('');
+    $('#cmore').innerHTML = '<div class="cmore"><div class="cbox"><h3>นักษัตรที่ซ่อนอยู่ในผังของคุณ</h3><p class="cnote" style="margin-top:6px">คนส่วนใหญ่รู้แค่นักษัตรปีเกิด แต่ผังของคุณมีนักษัตรอยู่ทุกเสา และแต่ละเสาบอกคนละมุม</p><div class="zl">' + zl + '</div></div>' +
+      '<div class="cbox"><h3>เรื่องของคุณที่ยังซ่อนอยู่ในผังนี้</h3><p class="cnote" style="margin-top:6px">ส่วนนี้ต้องอ่านทั้งผัง ทั้งความแรงของธาตุ ฤดูเกิด และราศีแฝง ซึ่ง Tommie จะอ่านให้ในแพ็กดูดวง</p><div class="locks"><div>ดวงคุณแข็งหรืออ่อน</div><div>ธาตุให้คุณ-ให้โทษ สี ทิศ และงานที่ส่งเสริม</div><div>ปี 2570 丁未 ปีมะแมไฟ เป็นคุณหรือต้องระวัง</div><div>ดวงใหญ่ 10 ปี ตอนนี้คุณอยู่ช่วงไหน</div></div>' +
+      '<a class="btn" href="#services" style="margin-top:16px">ดูแพ็กดูดวง</a><p class="ccode">รหัสลูกค้าของคุณ <b>' + code + '</b><small>แจ้งรหัสนี้ตอนทักไลน์หรือแจ้งโอน เราจะหาผังของคุณเจอทันที</small></p></div></div>';
+    try { localStorage.setItem('tbMe', JSON.stringify({ nick: nick, line: lineN, src: src })); } catch (e) {}
+    sendLead({ kind: 'lead', code: code, nick: nick, line: lineN, src: src, sex: sex, date: d + '/' + m + '/' + be, time: noTime ? '' : pad(h) + ':' + pad(mi), noTime: noTime, place: pl ? pl.name : '', lon: pl ? +pl.lon.toFixed(3) : '', pillars: R.y + ' ' + R.m + ' ' + R.d + ' ' + (R.h || '??'), sys: sys === 'std' ? 'ทั่วไป' : 'อ.มาศ', consent: true, page: location.pathname });
+    last = 'สวัสดีครับ/ค่ะ อยากให้ Tommie อ่านผังนี้\nรหัสลูกค้า: ' + code + '\nชื่อเล่น: ' + nick + '\nวันเกิด: ' + d + ' ' + MONTH[m - 1] + ' ' + be + (noTime ? ' (ไม่ทราบเวลา)' : ' เวลา ' + pad(h) + ':' + pad(mi) + ' น.') +
       '\nสถานที่เกิด: ' + (pl ? pl.name : 'ไม่ระบุ') + (sex ? '\nเพศ: ' + sex : '') +
       '\nผังสี่เสา (ปี เดือน วัน ยาม): ' + R.y + ' ' + R.m + ' ' + R.d + ' ' + (R.h || '??') + (sys === 'std' ? ' [ระบบทั่วไป]' : ' [ระบบ อ.มาศ]');
-    $('#cline').href = 'https://line.me/R/oaMessage/%40237owut/?' + encodeURIComponent(last);
+    $('#cline').href = 'https://line.me/R/oaMessage/%40237owutg/?' + encodeURIComponent(last);
     $('#cout').hidden = false;
     $('#cout').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   });
@@ -1086,11 +1217,11 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <div class="lmodal" id="lmodal" hidden role="dialog" aria-modal="true" aria-labelledby="lmT">
   <div class="lm-card">
     <button type="button" class="lm-x" id="lmX" aria-label="ปิด">×</button>
-    <h3 id="lmT">เพิ่มเพื่อน LINE @237owut</h3>
-    <img src="line-qr.svg?v=237" width="220" height="220" alt="QR Code เพิ่มเพื่อน LINE @237owut">
+    <h3 id="lmT">เพิ่มเพื่อน LINE @237owutg</h3>
+    <img src="line-qr.svg?v=237g" width="220" height="220" alt="QR Code เพิ่มเพื่อน LINE @237owutg">
     <p>เปิดกล้องมือถือหรือแอป LINE แล้วสแกน QR นี้ เพิ่มเพื่อนเสร็จแล้วทักมาได้เลย</p>
-    <p class="lm-id">หรือค้นหาไอดี <b>@237owut</b> ในแอป LINE</p>
-    <a class="lm-open" id="lmOpen" href="https://line.me/R/ti/p/%40237owut" target="_blank" rel="noopener">ใช้ LINE บนคอมพิวเตอร์ ▸</a>
+    <p class="lm-id">หรือค้นหาไอดี <b>@237owutg</b> ในแอป LINE</p>
+    <a class="lm-open" id="lmOpen" href="https://line.me/R/ti/p/%40237owutg" target="_blank" rel="noopener">ใช้ LINE บนคอมพิวเตอร์ ▸</a>
   </div>
 </div>
 </body>

@@ -2,6 +2,8 @@
  * Tommie BaZi · ระบบแจ้งเตือนฤกษ์ประจำวัน (Google Apps Script)
  * วางไฟล์นี้ใน Google Sheet "ลูกดวง · Tommie BaZi" → ส่วนขยาย → Apps Script
  *
+ * รับข้อมูลจากเว็บ: ผูกดวงฟรี → แท็บ "ผูกดวงฟรี" · แจ้งโอน → แท็บ "แจ้งโอน" + เก็บสลิปในโฟลเดอร์ "สลิปโอน" + อีเมลแจ้งคุณ
+ *
  * ทำ 3 อย่าง โดยไม่เสียค่าส่งข้อความ:
  *   B. LINE OA ตอบเมื่อลูกดวงพิมพ์/กดเมนู "ฤกษ์วันนี้" (Reply API ไม่นับโควตา)
  *   C. ส่งอีเมลฤกษ์ประจำวันทุกเช้า (Gmail ของคุณเอง)
@@ -102,7 +104,7 @@ function morning() {
     }
   });
 }
-function footer_() { return '\n\n— Tommie BaZi · LINE @237owut · tommiebazi.github.io\nใช้เป็นแนวทางประกอบการตัดสินใจ'; }
+function footer_() { return '\n\n— Tommie BaZi · LINE @237owutg · tommiebazi.github.io\nใช้เป็นแนวทางประกอบการตัดสินใจ'; }
 function esc_(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 function notionPage_(token, db, nick, X) {
   var R = X.R, ymd = R.y + '-' + ('0' + R.m).slice(-2) + '-' + ('0' + R.d).slice(-2);
@@ -124,12 +126,52 @@ function notionPage_(token, db, nick, X) {
 }
 
 /* ---------- B. LINE OA: reply only when the client asks (free) ---------- */
+function doGet() { return ContentService.createTextOutput('Tommie BaZi OK'); }
 function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    (data.events || []).forEach(handleLine_);
-  } catch (err) { log_('', '', 'LINE', 'ผิดพลาด', err.message); }
+  var data = null;
+  try { data = JSON.parse(e.postData.contents); } catch (err) { return ContentService.createTextOutput('OK'); }
+  if (data && data.kind === 'lead') return json_(safe_(saveLead_, data));
+  if (data && data.kind === 'pay') return json_(safe_(savePay_, data));
+  try { (data.events || []).forEach(handleLine_); } catch (err) { log_('', '', 'LINE', 'ผิดพลาด', err.message); }
   return ContentService.createTextOutput('OK');
+}
+
+/* ---------- ข้อมูลจากเว็บ: ผูกดวงฟรี + แจ้งโอน ---------- */
+var LEADS = 'ผูกดวงฟรี', PAYS = 'แจ้งโอน';
+var LEAD_HEAD = ['เวลา', 'รหัสลูกค้า', 'ชื่อเล่น', 'ชื่อ LINE', 'รู้จักจาก', 'เพศ', 'วันเกิด', 'เวลาเกิด', 'ไม่ทราบเวลา', 'สถานที่เกิด', 'ลองจิจูด', 'ผังสี่เสา', 'ระบบ', 'ความยินยอม', 'หน้า'];
+var PAY_HEAD = ['เวลา', 'รหัสลูกค้า', 'ชื่อ', 'ชื่อ LINE', 'แพ็ก', 'ยอด (บาท)', 'โอนเมื่อ', 'ข้อความ', 'สลิป', 'สถานะ'];
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function safe_(fn, d) { try { return fn(d); } catch (e) { log_(d && d.code, '', 'เว็บ', 'ผิดพลาด', e.message); return { ok: false, error: 'server' }; } }
+function cell_(v, n) { v = String(v == null ? '' : v).replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, n || 200); return /^[=+\-@]/.test(v) ? "'" + v : v; } // กันสูตรแปลกปลอมในชีต
+function tab_(name, head) { var b = book_(), sh = b.getSheetByName(name); if (!sh) { sh = b.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); } return sh; }
+function code_(c) { c = String(c || '').toUpperCase().trim(); return /^TB-[A-Z0-9]{4}$/.test(c) ? c : ''; }
+function saveLead_(d) {
+  if (d.consent !== true) return { ok: false, error: 'consent' };
+  var code = code_(d.code); if (!code || !String(d.nick || '').trim()) return { ok: false, error: 'data' };
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    tab_(LEADS, LEAD_HEAD).appendRow([new Date(), code, cell_(d.nick, 40), cell_(d.line, 60), cell_(d.src, 30), cell_(d.sex, 10), "'" + cell_(d.date, 12), d.time ? "'" + cell_(d.time, 5) : '', d.noTime ? 'ไม่ทราบ' : '',
+      cell_(d.place, 120), cell_(d.lon, 10), cell_(d.pillars, 30), cell_(d.sys, 10), 'ยินยอม ' + Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm'), cell_(d.page, 60)]);
+  } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function slipFolder_() {
+  var id = props_().getProperty('SLIP_FOLDER_ID');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var parents = DriveApp.getFileById(book_().getId()).getParents(), parent = parents.hasNext() ? parents.next() : DriveApp.getRootFolder();
+  var f = parent.createFolder('สลิปโอน · Tommie BaZi'); props_().setProperty('SLIP_FOLDER_ID', f.getId()); return f;
+}
+function savePay_(d) {
+  var name = cell_(d.name, 60), line = cell_(d.line, 60), pkg = cell_(d.pkg, 80), amt = cell_(d.amount, 12);
+  if (!name || !line || !pkg || !amt) return { ok: false, error: 'กรอกข้อมูลไม่ครบ' };
+  if (!/^image\/(jpeg|png|webp|heic|heif)$/.test(String(d.mime || '')) || !d.file || String(d.file).length > 7e6) return { ok: false, error: 'ไฟล์สลิปไม่ถูกต้อง' };
+  var code = code_(d.code), stamp = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'yyyyMMdd-HHmm');
+  var blob = Utilities.newBlob(Utilities.base64Decode(d.file), d.mime, (code || 'NOCODE') + '_' + stamp + '.' + (d.mime.split('/')[1] === 'jpeg' ? 'jpg' : d.mime.split('/')[1]));
+  var file = slipFolder_().createFile(blob);
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try { tab_(PAYS, PAY_HEAD).appendRow([new Date(), code, name, line, pkg, amt, cell_(d.paidAt, 20), cell_(d.note, 300), file.getUrl(), 'รอตรวจ']); } finally { lock.releaseLock(); }
+  try { MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'แจ้งโอนใหม่ · ' + name + ' · ' + amt + ' บาท', 'รหัสลูกค้า: ' + (code || '-') + '\nชื่อ: ' + name + '\nLINE: ' + line + '\nแพ็ก: ' + pkg + '\nยอด: ' + amt + ' บาท\nโอนเมื่อ: ' + cell_(d.paidAt, 20) + '\nข้อความ: ' + cell_(d.note, 300) + '\nสลิป: ' + file.getUrl()); } catch (e) {}
+  return { ok: true };
 }
 function handleLine_(ev) {
   if (ev.type !== 'message' || !ev.message || ev.message.type !== 'text' || !ev.replyToken) return;
@@ -170,6 +212,7 @@ function onOpen() {
     .addSeparator()
     .addItem('ตั้งเวลาส่งทุกเช้า 06:30', 'setupDaily')
     .addItem('ทดสอบการเชื่อมต่อ', 'checkSetup')
+    .addItem('สร้างแท็บรับข้อมูลจากเว็บ', 'setupWeb')
     .addToUi();
 }
 function previewRow() {
@@ -190,6 +233,10 @@ function setupDaily() {
   ScriptApp.newTrigger('morning').timeBased().everyDays(1).atHour(6).nearMinute(30).inTimezone('Asia/Bangkok').create();
   props_().setProperty('SHEET_ID', book_().getId());
   SpreadsheetApp.getActive().toast('ตั้งเวลาแล้ว ระบบจะส่งทุกเช้าราว 06:30 น.');
+}
+function setupWeb() {
+  tab_(LEADS, LEAD_HEAD); tab_(PAYS, PAY_HEAD); slipFolder_(); props_().setProperty('SHEET_ID', book_().getId());
+  SpreadsheetApp.getActive().toast('พร้อมรับข้อมูลจากเว็บแล้ว · โฟลเดอร์สลิปอยู่ข้างชีตนี้ใน Drive');
 }
 function checkSetup() {
   var p = props_(), out = [];
